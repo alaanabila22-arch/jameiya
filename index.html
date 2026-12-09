@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>جمعية السكن</title>
+<meta name="theme-color" content="#0f4d3a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="جمعية السكن">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#f3f5f2;--surface:#fff;--ink:#17231c;--muted:#5d6b63;--line:#dfe7e1;--accent:#1f6b4f;--on-accent:#fff;--hero:#0f4d3a;--over:#b42a20;--over-bg:#fde4e0;--glow1:rgba(31,107,79,.16);--glow2:rgba(217,130,43,.10);--dot:rgba(20,35,28,.08);--sh:0 1px 2px rgba(20,35,28,.05),0 10px 28px -14px rgba(20,35,28,.25)}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1612;--surface:#15211b;--ink:#e8f0ec;--muted:#92a59b;--line:#24372e;--accent:#5fcf9f;--on-accent:#06231a;--hero:#173b2e;--over:#ff8b7e;--over-bg:#3b1b17;--glow1:rgba(95,207,159,.14);--glow2:rgba(59,130,196,.12);--dot:rgba(255,255,255,.06);--sh:0 1px 2px rgba(0,0,0,.3),0 10px 28px -14px rgba(0,0,0,.7)}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif;line-height:1.6;-webkit-text-size-adjust:100%;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(70% 45% at 100% 0%,var(--glow1),transparent 70%),radial-gradient(60% 40% at 0% 30%,var(--glow2),transparent 70%),radial-gradient(var(--dot) 1px,transparent 1.3px) 0 0/22px 22px}
+main,.screen{max-width:600px;margin:0 auto;padding:14px 14px 56px}
+button{font:inherit;cursor:pointer;color:inherit}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.nav,.card{background:var(--surface);border:1px solid var(--line);box-shadow:var(--sh)}
+.nav{display:flex;align-items:center;justify-content:space-between;border-radius:16px;padding:6px}
+.nav button{width:44px;height:44px;border:0;background:var(--bg);border-radius:12px;font-size:1.5rem;line-height:1}
+.nav button:disabled{opacity:.3;cursor:default}
+.ttl{display:grid;text-align:center;line-height:1.35}.ttl b{font-size:1.2rem}.ttl small{color:var(--muted);font-size:.85rem}
+.app{font-size:1.6rem;margin:6px 4px 12px;font-weight:700}
+.hero{background:radial-gradient(120% 100% at 100% 0%,rgba(142,230,191,.25),transparent 60%),var(--hero);color:#fff;border-radius:20px;padding:18px;margin-top:12px;box-shadow:0 14px 30px -14px rgba(15,77,58,.7)}
+.lbl{opacity:.85;font-size:.92rem}
+.big{font-size:2.5rem;font-weight:700;line-height:1.15;direction:ltr;text-align:right}
+.big small,.mid small{font-size:1rem;font-weight:500;opacity:.85}
+.mid{font-size:1.6rem;font-weight:700;direction:ltr;text-align:right}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.full{grid-column:1/-1}
+.card{border-radius:16px;padding:14px;margin-top:14px}
+h2{font-size:1.05rem;margin:0 0 10px;font-weight:700;display:flex;justify-content:space-between;align-items:center}
+h2 span{color:var(--muted);font-weight:400;font-size:.9rem}
+label.f{display:grid;gap:4px;font-size:.88rem;color:var(--muted)}
+input,select{width:100%;font:inherit;font-size:16px;min-height:46px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+#amt{font-size:1.5rem;font-weight:700}
+.add{width:100%;margin-top:12px;min-height:50px;background:var(--accent);color:var(--on-accent);border:0;border-radius:12px;font-weight:700;font-size:1.05rem}
+.add.sec{background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+.link{background:none;border:0;color:var(--accent);font-weight:700;padding:6px 8px}
+.toast{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--bg);font-size:.95rem}
+.toast.over{background:var(--over-bg);color:var(--over);font-weight:700}
+ul.list{list-style:none;margin:0;padding:0}
+.row{display:flex;align-items:center;gap:10px;padding:11px 0;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.dot{width:12px;height:12px;border-radius:50%;flex:none}
+.m{flex:1;min-width:0}.n{overflow-wrap:anywhere;font-weight:500}.c{font-size:.82rem;color:var(--muted)}
+.v{font-weight:700;direction:ltr}
+.st{font-weight:700;font-size:.9rem;white-space:nowrap}.st.up{color:var(--accent)}.st.down{color:var(--over)}
+.del,.ed{background:none;border:0;color:var(--muted);width:38px;height:40px;border-radius:10px;font-size:1.3rem;line-height:1}
+.dayhd{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--bg);border-radius:10px;padding:8px 12px;margin-top:14px;font-weight:700;font-size:.95rem}
+.dayhd:first-child{margin-top:0}
+.dayhd .dt{direction:ltr;color:var(--muted);font-weight:500;font-size:.88rem}
+.dsub{font-size:.85rem;color:var(--muted);padding:6px 12px 0}
+.settle{margin:12px 0 0;padding:10px 12px;border-radius:10px;background:var(--bg);font-size:.93rem}
+.settle div+div{margin-top:4px}
+.empty{color:var(--muted);text-align:center;padding:18px 8px}
+.note{font-size:.84rem;color:var(--muted);margin:8px 0 0}
+.net{background:var(--over-bg);color:var(--over);border-radius:10px;padding:6px 12px;margin-bottom:10px;font-size:.88rem;font-weight:700;text-align:center}
+.ok{background:var(--bg);color:var(--muted)}
+details{margin-top:14px}summary{cursor:pointer;font-weight:500;padding:8px 2px}
+.code{direction:ltr;text-align:left;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9rem}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="screen" id="setup" hidden>
+  <h1 class="app">جمعية السكن</h1>
+  <div class="card"><h2>التطبيق محتاج إعدادات Firebase</h2>
+  <p>افتح ملف <b>firebase-config.js</b> وحط بيانات مشروعك مكان الكلام اللي بيبدأ بـ PASTE، ثم ارفع الملفات تاني. الخطوات كاملة في ملف README.</p></div>
+</div>
+
+<div class="screen" id="join" hidden>
+  <h1 class="app">جمعية السكن</h1>
+  <div class="card">
+    <h2>انضم لمجموعتك</h2>
+    <p class="note" style="margin-top:0">لو صاحبك بعتلك رابط دعوة، افتحه وهتدخل لوحدك. أو اكتب كود المجموعة هنا.</p>
+    <input class="code" id="jcode" placeholder="كود المجموعة" autocomplete="off" autocapitalize="off" spellcheck="false">
+    <button class="add" id="jbtn" type="button">انضم</button>
+    <p class="note" id="jmsg"></p>
+  </div>
+  <div class="card">
+    <h2>أول مرة؟</h2>
+    <p class="note" style="margin-top:0">أنشئ مجموعة جديدة وابعت رابط الدعوة لأصحابك.</p>
+    <button class="add sec" id="newBtn" type="button">إنشاء مجموعة جديدة</button>
+  </div>
+</div>
+
+<main id="app" hidden>
+<h1 class="app">جمعية السكن</h1>
+<div class="net" id="net" hidden></div>
+<div class="nav">
+  <button id="prev" type="button" aria-label="الشهر السابق">›</button>
+  <div class="ttl"><b id="mname"></b><small id="mrange"></small></div>
+  <button id="next" type="button" aria-label="الشهر التالي">‹</button>
+</div>
+
+<section class="hero">
+  <div class="lbl">إجمالي مشتريات الأكل هذا الشهر</div>
+  <div class="big" id="tot"></div>
+  <div class="g2" style="margin-top:12px">
+    <div><div class="lbl">نصيب كل شخص</div><div class="mid" id="share"></div></div>
+    <div><div class="lbl">عدد الأشخاص</div><div class="mid" id="np"></div></div>
+  </div>
+</section>
+
+<section class="card">
+  <h2>حساب كل شخص</h2>
+  <ul class="list" id="acc"></ul>
+  <div class="settle" id="settle" hidden></div>
+</section>
+
+<form id="f" class="card">
+  <h2 id="fh">مشتريات جديدة</h2>
+  <div class="g2">
+    <label class="f full">مين اللي جاب؟<select id="pp" required></select></label>
+    <label class="f full">المبلغ<input type="number" id="amt" inputmode="decimal" min="0.01" step="any" required placeholder="0"></label>
+    <label class="f">جاب إيه (اختياري)<input type="text" id="note" maxlength="80" placeholder="مثال: غدا"></label>
+    <label class="f">اليوم والساعة<input type="datetime-local" id="dt" required></label>
+  </div>
+  <button class="add" id="addBtn" type="submit">سجّل</button>
+  <button class="link" id="cancelEd" type="button" hidden>إلغاء التعديل</button>
+  <div id="toast" aria-live="polite"></div>
+</form>
+
+<section class="card">
+  <h2>المشتريات اليومية <span id="cnt"></span></h2>
+  <ul class="list" id="days"></ul>
+</section>
+
+<section class="card">
+  <h2>الأشخاص</h2>
+  <ul class="list" id="plist"></ul>
+  <form id="pf" class="g2" style="margin-top:10px">
+    <input type="text" id="pn" maxlength="30" placeholder="اسم الشخص" aria-label="اسم الشخص" required>
+    <button class="add" type="submit" style="margin:0;min-height:46px">أضف شخص</button>
+  </form>
+</section>
+
+<details class="card" id="invd">
+  <summary>دعوة الأصدقاء والإعدادات</summary>
+  <p class="note">رابط الدعوة (أي حد معاه الرابط يقدر يشوف ويسجل، فابعته لأصحابك بس):</p>
+  <input class="code" id="link" readonly aria-label="رابط الدعوة">
+  <div class="g2" style="margin-top:8px">
+    <button class="add sec" id="copyBtn" type="button" style="margin:0">نسخ الرابط</button>
+    <button class="add sec" id="shareBtn" type="button" style="margin:0" hidden>مشاركة</button>
+  </div>
+  <p class="note">كود المجموعة (لو فتحت التطبيق المثبّت على آيفون هتحتاجه مرة واحدة):</p>
+  <input class="code" id="codeShow" readonly aria-label="كود المجموعة">
+  <label class="f" style="margin-top:12px">العملة
+    <select id="cur"><option>ج.م</option><option>ر.س</option><option>د.إ</option><option>د.ك</option><option>$</option></select></label>
+  <button class="add" id="inst" type="button" hidden>ثبّت التطبيق على الموبايل</button>
+  <p class="note" id="iosHint" hidden>آيفون: من Safari اضغط زر المشاركة ثم «إضافة إلى الشاشة الرئيسية».</p>
+  <button class="link" id="leave" type="button" style="margin-top:10px">الخروج من المجموعة</button>
+</details>
+</main>
+
+<script type="module">
+(async function(){
+  const L="ar-EG-u-nu-latn",KEY="jp_code",U="https://www.gstatic.com/firebasejs/10.14.1/";
+  const COL=["#3b82c4","#d9822b","#8e5bd0","#2f9e6e","#d1478a","#c9a227","#e0554f","#4aa3a3"];
+  const $=id=>document.getElementById(id);
+  const pad=n=>n<10?"0"+n:""+n;
+  const mk=d=>d.getFullYear()+"-"+pad(d.getMonth()+1);
+  const ymd=d=>mk(d)+"-"+pad(d.getDate());
+  const iso=d=>ymd(d)+"T"+pad(d.getHours())+":"+pad(d.getMinutes());
+  const fmt=n=>Number(n).toLocaleString("en-US",{maximumFractionDigits:2});
+  const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;};
+  const shift=(k,n)=>{const p=k.split("-");return mk(new Date(+p[0],+p[1]-1+n,1));};
+  const mname=k=>{const p=k.split("-");return new Date(+p[0],+p[1]-1,1).toLocaleDateString(L,{month:"long",year:"numeric"});};
+  const fdate=d=>d.toLocaleDateString(L,{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+  const wd=d=>d.toLocaleDateString(L,{weekday:"long"})+"، "+d.getDate()+"/"+(d.getMonth()+1)+"/"+d.getFullYear();
+  const rng=k=>{const y=+k.slice(0,4),m=+k.slice(5,7);return "من "+wd(new Date(y,m-1,1))+" إلى "+wd(new Date(y,m,0));};
+  const pd=s=>fdate(new Date(+s.slice(0,4),+s.slice(5,7)-1,+s.slice(8,10)));
+  const tm=d=>{const h=+d.slice(11,13),m=d.slice(14,16);return (h%12||12)+":"+m+" "+(h>=12?"م":"ص");};
+  const sum=l=>l.reduce((s,e)=>s+e.a,0);
+  const show=id=>["setup","join","app"].forEach(x=>$(x).hidden=x!==id);
+
+  if("serviceWorker" in navigator)navigator.serviceWorker.register("./sw.js").catch(()=>{});
+  let dp=null;
+  addEventListener("beforeinstallprompt",e=>{e.preventDefault();dp=e;$("inst").hidden=false;});
+  $("inst").onclick=()=>{if(dp){dp.prompt();dp=null;$("inst").hidden=true;}};
+  if(/iphone|ipad|ipod/i.test(navigator.userAgent)&&!navigator.standalone)$("iosHint").hidden=false;
+
+  /* ---- config ---- */
+  const cfg=await import("./firebase-config.js").then(m=>m.firebaseConfig).catch(()=>null);
+  if(!cfg||String(cfg.apiKey||"").startsWith("PASTE")){show("setup");return;}
+
+  /* ---- group code ---- */
+  const okCode=c=>/^[a-z0-9]{12,40}$/.test(c);
+  const qp=new URLSearchParams(location.search).get("g");
+  if(qp&&okCode(qp.toLowerCase())){try{localStorage.setItem(KEY,qp.toLowerCase());}catch(e){}history.replaceState(null,"",location.pathname);}
+  let code="";try{code=localStorage.getItem(KEY)||"";}catch(e){}
+  function join(c){c=c.trim().toLowerCase();if(!okCode(c)){$("jmsg").textContent="الكود غير صحيح. لازم يكون حروف إنجليزي وأرقام (12 خانة على الأقل).";return;}try{localStorage.setItem(KEY,c);}catch(e){}location.href=location.pathname;}
+  $("jbtn").onclick=()=>join($("jcode").value);
+  $("newBtn").onclick=()=>{const a="abcdefghjkmnpqrstuvwxyz23456789",r=crypto.getRandomValues(new Uint8Array(16));join(Array.from(r,x=>a[x%a.length]).join(""));};
+  if(!okCode(code)){show("join");return;}
+
+  /* ---- firebase ---- */
+  let F,db;
+  try{
+    const [A,FS]=await Promise.all([import(U+"firebase-app.js"),import(U+"firebase-firestore.js")]);
+    F=FS;db=F.initializeFirestore(A.initializeApp(cfg),{localCache:F.persistentLocalCache({tabManager:F.persistentMultipleTabManager()})});
+  }catch(e){show("app");$("net").hidden=false;$("net").textContent="تعذر تحميل Firebase. اتأكد من الإنترنت وأعد فتح التطبيق.";return;}
+  const ref=(k,id)=>F.doc(db,"groups",code,k,id);
+  const colr=k=>F.collection(db,"groups",code,k);
+
+  /* ---- state ---- */
+  const S={cur:"ج.م",people:[],ent:[]};
+  let now=new Date(),CUR=mk(now),VM=CUR,editing=null,dirty=false,lastKey="",tt,loaded=false,pending=false;
+  show("app");
+  const link=location.origin+location.pathname+"?g="+code;
+  $("link").value=link;$("codeShow").value=code;
+  if(navigator.share)$("shareBtn").hidden=false;
+  $("shareBtn").onclick=()=>navigator.share({title:"جمعية السكن",text:"انضم لمجموعة جمعية السكن",url:link}).catch(()=>{});
+  $("copyBtn").onclick=()=>{(navigator.clipboard?navigator.clipboard.writeText(link):Promise.reject()).then(()=>toast("تم نسخ الرابط.")).catch(()=>{$("link").select();toast("انسخ الرابط من الخانة يدويا.");});};
+  const lv=$("leave");lv.onclick=()=>{if(lv.dataset.a){try{localStorage.removeItem(KEY);}catch(e){}location.href=location.pathname;}else{lv.dataset.a="1";lv.textContent="تأكيد الخروج؟ (البيانات تفضل محفوظة للمجموعة)";setTimeout(()=>{lv.dataset.a="";lv.textContent="الخروج من المجموعة";},4000);}};
+
+  function toast(m,c){const t=$("toast");t.textContent="";t.appendChild(el("div","toast"+(c?" "+c:""),m));clearTimeout(tt);tt=setTimeout(()=>{t.textContent="";},5000);}
+  const fail=()=>toast("تعذر الحفظ. اتأكد من الاتصال وجرّب تاني.","over");
+  const arm=(b,fn)=>{b.onclick=()=>{if(b.dataset.a){fn();}else{b.dataset.a="1";b.textContent="تأكيد؟";setTimeout(()=>{b.dataset.a="";b.textContent="×";},3000);}};};
+  const put=(k,o)=>F.setDoc(ref(k,o.id),o).catch(fail);
+  const rm=(k,o)=>F.deleteDoc(ref(k,o.id)).catch(fail);
+  function net(){const n=$("net");if(!navigator.onLine){n.hidden=false;n.className="net";n.textContent="غير متصل: تعديلاتك هتتزامن لما الإنترنت يرجع.";}else if(pending){n.hidden=false;n.className="net ok";n.textContent="جاري المزامنة...";}else n.hidden=true;}
+  addEventListener("online",net);addEventListener("offline",net);
+
+  F.onSnapshot(colr("people"),s=>{S.people=s.docs.map(d=>({...d.data(),id:d.id})).filter(x=>x.n);pending=s.metadata.hasPendingWrites;net();render();});
+  F.onSnapshot(colr("ent"),s=>{S.ent=s.docs.map(d=>({...d.data(),id:d.id})).filter(x=>x.a>0&&x.d&&x.p);loaded=true;pending=s.metadata.hasPendingWrites;net();render();},()=>{$("days").textContent="";$("days").appendChild(el("li","empty","تعذر تحميل البيانات. اتأكد من قواعد Firestore."));});
+  F.onSnapshot(ref("cfg","main"),s=>{if(s.exists()&&s.data().cur){S.cur=s.data().cur;render();}});
+
+  $("cur").onchange=()=>{S.cur=$("cur").value;F.setDoc(ref("cfg","main"),{cur:S.cur}).catch(fail);render();};
+  $("prev").onclick=()=>{VM=shift(VM,-1);render();};
+  $("next").onclick=()=>{if(VM<CUR){VM=shift(VM,1);render();}};
+  $("dt").value=iso(now);
+  $("dt").addEventListener("input",()=>{dirty=true;});
+
+  function endEdit(){editing=null;$("addBtn").textContent="سجّل";$("cancelEd").hidden=true;$("fh").textContent="مشتريات جديدة";dirty=false;$("dt").value=iso(new Date());}
+  function startEdit(x){editing=x;$("pp").value=x.p;$("amt").value=x.a;$("note").value=x.n||"";$("dt").value=x.d.length>=16?x.d.slice(0,16):x.d.slice(0,10)+"T00:00";dirty=true;$("addBtn").textContent="حفظ التعديل";$("cancelEd").hidden=false;$("fh").textContent="تعديل المبلغ";$("f").scrollIntoView({behavior:"smooth",block:"center"});$("amt").focus();}
+  $("cancelEd").onclick=()=>{endEdit();$("amt").value="";$("note").value="";};
+
+  $("f").addEventListener("submit",ev=>{
+    ev.preventDefault();
+    const a=parseFloat($("amt").value),p=$("pp").value;if(!(a>0)||!p){$("amt").focus();return;}
+    const was=!!editing,e={id:editing?editing.id:"e"+Date.now()+Math.floor(Math.random()*1000),p,a,n:$("note").value.trim(),d:(dirty&&$("dt").value)?$("dt").value:iso(new Date())};
+    put("ent",e);endEdit();const k=e.d.slice(0,7);if(k<=CUR)VM=k;
+    $("amt").value="";$("note").value="";render();$("amt").focus();
+    toast(was?"تم حفظ التعديل.":"تم تسجيل "+fmt(a)+" "+S.cur+".");
+  });
+  $("pf").addEventListener("submit",ev=>{
+    ev.preventDefault();const n=$("pn").value.trim();if(!n)return;
+    const mx=S.people.reduce((m,p)=>Math.max(m,p.o||0),0);
+    put("people",{id:"p"+Date.now()+Math.floor(Math.random()*1000),n,o:mx+1});$("pn").value="";$("pn").focus();
+  });
+  function delPerson(p){const b=F.writeBatch(db);S.ent.filter(e=>e.p===p.id).forEach(e=>b.delete(ref("ent",e.id)));b.delete(ref("people",p.id));b.commit().catch(fail);}
+
+  function render(){
+    const P=S.people.slice().sort((a,b)=>(a.o||0)-(b.o||0)),n=P.length,cur=S.cur;
+    const Lm=S.ent.filter(e=>e.d.slice(0,7)===VM),tot=sum(Lm),share=n?tot/n:0;
+    $("mname").textContent=VM===CUR?fdate(now):mname(VM);$("mrange").textContent=rng(VM);$("next").disabled=VM>=CUR;
+    const money=(id,v)=>{const e=$(id);e.textContent=fmt(v);e.appendChild(el("small",0," "+cur));};
+    money("tot",tot);money("share",share);$("np").textContent=n;
+    const idx={},nm={};P.forEach((p,i)=>{idx[p.id]=i;nm[p.id]=p.n;});
+    const pp={};Lm.forEach(e=>{pp[e.p]=(pp[e.p]||0)+e.a;});
+
+    const acc=$("acc");acc.textContent="";
+    if(!n)acc.appendChild(el("li","empty","ضيف الأشخاص الأول من قسم الأشخاص تحت."));
+    const cr=[],dbt=[];
+    P.forEach((p,i)=>{
+      const paid=pp[p.id]||0,d=paid-share,li=el("li","row"),dot=el("span","dot");dot.style.background=COL[i%COL.length];
+      const m=el("div","m");m.append(el("div","n",p.n),el("div","c","جاب هذا الشهر: "+fmt(paid)+" "+cur));
+      li.append(dot,m,el("span","st"+(d>0.005?" up":(d<-0.005?" down":"")),d>0.005?"له "+fmt(d):(d<-0.005?"عليه "+fmt(-d):"متساوي")));acc.appendChild(li);
+      if(d>0.005)cr.push({n:p.n,v:d});else if(d<-0.005)dbt.push({n:p.n,v:-d});
+    });
+    const lines=[];let i=0,j=0;cr.sort((a,b)=>b.v-a.v);dbt.sort((a,b)=>b.v-a.v);
+    while(i<cr.length&&j<dbt.length){const x=Math.min(cr[i].v,dbt[j].v);lines.push(dbt[j].n+" يدفع "+fmt(x)+" "+cur+" لـ "+cr[i].n);cr[i].v-=x;dbt[j].v-=x;if(cr[i].v<0.005)i++;if(dbt[j].v<0.005)j++;}
+    const se=$("settle");se.textContent="";se.hidden=!lines.length;
+    if(lines.length){se.appendChild(el("div",0,"التسوية في آخر الشهر:"));lines.forEach(t=>se.appendChild(el("div",0,"• "+t)));}
+
+    const key=P.map(p=>p.id+p.n).join("|");
+    if(key!==lastKey){lastKey=key;const v=$("pp").value;$("pp").textContent="";P.forEach(p=>{const o=el("option",0,p.n);o.value=p.id;$("pp").appendChild(o);});if(v)$("pp").value=v;}
+
+    const days=$("days");days.textContent="";$("cnt").textContent=Lm.length?"("+Lm.length+")":"";
+    if(!loaded)days.appendChild(el("li","empty","جاري تحميل البيانات..."));
+    else if(!Lm.length)days.appendChild(el("li","empty","مفيش مشتريات مسجلة في الشهر ده."));
+    const by={};Lm.forEach(e=>{const k=e.d.slice(0,10);(by[k]=by[k]||[]).push(e);});
+    Object.keys(by).sort().reverse().forEach(k=>{
+      const arr=by[k],hd=el("li","dayhd");hd.append(el("span",0,pd(k)),el("span","dt",fmt(sum(arr))+" "+cur));days.appendChild(hd);
+      const parts=[];P.forEach(p=>{const s=sum(arr.filter(e=>e.p===p.id));if(s)parts.push(p.n+": "+fmt(s));});
+      days.appendChild(el("li","dsub",parts.join(" • ")));
+      arr.sort((a,b)=>b.d.localeCompare(a.d)||(b.id>a.id?1:-1)).forEach(e=>{
+        const li=el("li","row"),dot=el("span","dot"),m=el("div","m");dot.style.background=COL[(idx[e.p]||0)%COL.length];
+        m.append(el("div","n",e.n||"مشتريات"),el("div","c",(nm[e.p]||"—")+(e.d.length>=16?" • "+tm(e.d):"")));
+        const ed=el("button","ed","✎");ed.type="button";ed.setAttribute("aria-label","عدّل");ed.onclick=()=>startEdit(e);
+        const d=el("button","del","×");d.type="button";d.setAttribute("aria-label","احذف");arm(d,()=>rm("ent",e));
+        li.append(dot,m,el("span","v",fmt(e.a)+" "+cur),ed,d);days.appendChild(li);
+      });
+    });
+
+    const pl=$("plist");pl.textContent="";
+    if(!n)pl.appendChild(el("li","empty","لسه مفيش أشخاص."));
+    P.forEach((p,i)=>{
+      const li=el("li","row"),dot=el("span","dot"),m=el("div","m");dot.style.background=COL[i%COL.length];m.append(el("div","n",p.n));
+      const d=el("button","del","×");d.type="button";d.setAttribute("aria-label","احذف الشخص");arm(d,()=>delPerson(p));
+      li.append(dot,m,d);pl.appendChild(li);
+    });
+    $("cur").value=cur;
+  }
+
+  function tick(){const n=new Date(),ch=ymd(n)!==ymd(now);if(ch){const was=VM===CUR;now=n;CUR=mk(n);if(was)VM=CUR;}if(!dirty&&!editing)$("dt").value=iso(n);if(ch)render();}
+  setInterval(tick,15000);document.addEventListener("visibilitychange",tick);
+  render();
+})();
+</script>
+</body>
+</html>
