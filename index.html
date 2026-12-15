@@ -32,9 +32,9 @@ button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visi
 .app{font-size:1.6rem;margin:6px 4px 12px;font-weight:700}
 .hero{background:radial-gradient(120% 100% at 100% 0%,rgba(142,230,191,.25),transparent 60%),var(--hero);color:#fff;border-radius:20px;padding:18px;margin-top:12px;box-shadow:0 14px 30px -14px rgba(15,77,58,.7)}
 .lbl{opacity:.85;font-size:.92rem}
-.big{font-size:2.5rem;font-weight:700;line-height:1.15;direction:ltr;text-align:right}
+.big{font-size:2.5rem;font-weight:700;line-height:1.15;text-align:right}
 .big small,.mid small{font-size:1rem;font-weight:500;opacity:.85}
-.mid{font-size:1.6rem;font-weight:700;direction:ltr;text-align:right}
+.mid{font-size:1.6rem;font-weight:700;text-align:right}
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .full{grid-column:1/-1}
 .card{border-radius:16px;padding:14px;margin-top:14px}
@@ -53,12 +53,12 @@ ul.list{list-style:none;margin:0;padding:0}
 .row:first-child{border-top:0}
 .dot{width:12px;height:12px;border-radius:50%;flex:none}
 .m{flex:1;min-width:0}.n{overflow-wrap:anywhere;font-weight:500}.c{font-size:.82rem;color:var(--muted)}
-.v{font-weight:700;direction:ltr}
+.v{font-weight:700}
 .st{font-weight:700;font-size:.9rem;white-space:nowrap}.st.up{color:var(--accent)}.st.down{color:var(--over)}
 .del,.ed{background:none;border:0;color:var(--muted);width:38px;height:40px;border-radius:10px;font-size:1.3rem;line-height:1}
 .dayhd{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--bg);border-radius:10px;padding:8px 12px;margin-top:14px;font-weight:700;font-size:.95rem}
 .dayhd:first-child{margin-top:0}
-.dayhd .dt{direction:ltr;color:var(--muted);font-weight:500;font-size:.88rem}
+.dayhd .dt{color:var(--muted);font-weight:500;font-size:.88rem}
 .dsub{font-size:.85rem;color:var(--muted);padding:6px 12px 0}
 .settle{margin:12px 0 0;padding:10px 12px;border-radius:10px;background:var(--bg);font-size:.93rem}
 .settle div+div{margin-top:4px}
@@ -277,7 +277,7 @@ details{margin-top:14px}summary{cursor:pointer;font-weight:500;padding:8px 2px}
     P.forEach((p,i)=>{
       const paid=pp[p.id]||0,d=paid-share,li=el("li","row"),dot=el("span","dot");dot.style.background=COL[i%COL.length];
       const m=el("div","m");m.append(el("div","n",p.n),el("div","c","جاب هذا الشهر: "+fmt(paid)+" "+cur));
-      li.append(dot,m,el("span","st"+(d>0.005?" up":(d<-0.005?" down":"")),d>0.005?"له "+fmt(d):(d<-0.005?"عليه "+fmt(-d):"متساوي")));acc.appendChild(li);
+      li.append(dot,m,el("span","st"+(d>0.005?" up":(d<-0.005?" down":"")),d>0.005?"له "+fmt(d)+" "+cur:(d<-0.005?"عليه "+fmt(-d)+" "+cur:"متساوي")));acc.appendChild(li);
       if(d>0.005)cr.push({n:p.n,v:d});else if(d<-0.005)dbt.push({n:p.n,v:-d});
     });
     const lines=[];let i=0,j=0;cr.sort((a,b)=>b.v-a.v);dbt.sort((a,b)=>b.v-a.v);
