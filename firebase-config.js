@@ -4,5 +4,5 @@ export const firebaseConfig = {
   projectId: "jameiya-app",
   storageBucket: "jameiya-app.firebasestorage.app",
   messagingSenderId: "666960656773",
-  appId: "1:666960656773:web:3674312f3bd149a9706cec",
+  appId: "1:666960656773:web:3674312f3bd149a9706cec"
 };
