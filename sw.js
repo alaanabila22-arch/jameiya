@@ -1,22 +1,55 @@
-// غيّر رقم النسخة V لما تعدّل في ملفات التطبيق عشان الموبايلات تحدّث
-const V = "jp-v1";
-const ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./firebase-config.js", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png"];
-self.addEventListener("install", e => {
-  e.waitUntil(caches.open(V).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
+/* جمعية السكن - service worker
+   بيجيب آخر نسخة من الموقع كل مرة والنت شغال، ولو مفيش نت بيستخدم آخر نسخة محفوظة. */
+const CACHE = "jameiya-sw-v2";
+const INDEX = new Request("./index.html");
+
+self.addEventListener("install", () => {
+  self.skipWaiting();
 });
-self.addEventListener("activate", e => {
-  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+
+self.addEventListener("activate", (e) => {
+  e.waitUntil((async () => {
+    for (const k of await caches.keys()) {
+      if (k !== CACHE) await caches.delete(k);
+    }
+    await self.clients.claim();
+  })());
 });
-self.addEventListener("fetch", e => {
-  const r = e.request, u = new URL(r.url);
+
+self.addEventListener("fetch", (e) => {
+  const r = e.request;
   if (r.method !== "GET") return;
-  if (u.origin === location.origin || u.hostname === "www.gstatic.com") {
-    e.respondWith(caches.match(r, { ignoreSearch: true }).then(hit => {
-      const net = fetch(r).then(res => {
-        if (res && res.ok) { const cp = res.clone(); caches.open(V).then(c => c.put(r, cp)); }
-        return res;
-      }).catch(() => hit);
-      return hit || net;
-    }));
+  const u = new URL(r.url);
+
+  if (u.origin === location.origin) {
+    // ملفات الموقع نفسه: النت الأول، والمحفوظ لو مفيش نت
+    const key = r.mode === "navigate" ? INDEX : r;
+    e.respondWith(
+      fetch(r, { cache: "no-store" })
+        .then((res) => {
+          if (res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE).then((c) => c.put(key, copy));
+          }
+          return res;
+        })
+        .catch(() =>
+          caches.match(key, { ignoreSearch: true }).then((m) => m || caches.match(INDEX))
+        )
+    );
+  } else if (u.hostname.endsWith("gstatic.com") || u.hostname.endsWith("googleapis.com")) {
+    // مكتبات Firebase والخطوط: المحفوظ الأول عشان يشتغل بدون نت، ويتحدث في الخلفية
+    e.respondWith(
+      caches.open(CACHE).then(async (c) => {
+        const m = await c.match(r);
+        const net = fetch(r)
+          .then((res) => {
+            if (res.ok || res.type === "opaque") c.put(r, res.clone());
+            return res;
+          })
+          .catch(() => m);
+        return m || net;
+      })
+    );
   }
 });

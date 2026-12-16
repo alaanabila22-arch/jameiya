@@ -199,7 +199,19 @@ details{margin-top:14px}summary{cursor:pointer;font-weight:500;padding:8px 2px}s
   const sum=l=>l.reduce((s,e)=>s+e.a,0);
   const show=id=>["setup","join","app"].forEach(x=>$(x).hidden=x!==id);
 
-  if("serviceWorker" in navigator)navigator.serviceWorker.register("./sw.js").catch(()=>{});
+  if("serviceWorker" in navigator){
+    const had=!!navigator.serviceWorker.controller;let reloaded=false;
+    navigator.serviceWorker.addEventListener("controllerchange",()=>{
+      if(!had||reloaded)return;
+      const busy=$("amt").value!==""||!$("cancelEd").hidden;
+      if(!busy){reloaded=true;location.reload();}
+    });
+    navigator.serviceWorker.register("./sw.js",{updateViaCache:"none"}).then(r=>{
+      const chk=()=>r.update().catch(()=>{});
+      document.addEventListener("visibilitychange",()=>{if(!document.hidden)chk();});
+      setInterval(chk,600000);
+    }).catch(()=>{});
+  }
   let dp=null;
   addEventListener("beforeinstallprompt",e=>{e.preventDefault();dp=e;$("inst").hidden=false;});
   $("inst").onclick=()=>{if(dp){dp.prompt();dp=null;$("inst").hidden=true;}};
