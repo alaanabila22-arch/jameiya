@@ -59,6 +59,11 @@ ul.list{list-style:none;margin:0;padding:0}
 .dayhd{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--bg);border-radius:10px;padding:8px 12px;margin-top:14px;font-weight:700;font-size:.95rem}
 .dayhd:first-child{margin-top:0}
 .dayhd .dt{color:var(--muted);font-weight:500;font-size:.88rem}
+.dayhd{padding:2px 12px}
+.dbtn{flex:1;display:flex;align-items:center;gap:8px;background:none;border:0;padding:6px 0;min-height:40px;color:inherit;font:inherit;text-align:right}
+.dbtn .dl{flex:1}
+.dbtn .ar{display:inline-block;font-size:.9rem;color:var(--muted);transform:rotate(90deg);transition:transform .15s}
+.dbtn[aria-expanded="true"] .ar{transform:rotate(0)}
 .dsub{font-size:.85rem;color:var(--muted);padding:6px 12px 0}
 .settle{margin:12px 0 0;padding:10px 12px;border-radius:10px;background:var(--bg);font-size:.93rem}
 .settle div+div{margin-top:4px}
@@ -226,6 +231,7 @@ details{margin-top:14px}summary{cursor:pointer;font-weight:500;padding:8px 2px}s
   /* ---- state ---- */
   const S={cur:"ج.م",people:[],ent:[],trash:[],trashErr:false};
   let me="";try{me=localStorage.getItem(ME)||"";}catch(e){}
+  const dayOpen={};
   let now=new Date(),CUR=mk(now),VM=CUR,editing=null,dirty=false,lastKey="",tt,loaded=false,pending=false;
   show("app");
   const link=location.origin+location.pathname+"?g="+code;
@@ -262,7 +268,7 @@ details{margin-top:14px}summary{cursor:pointer;font-weight:500;padding:8px 2px}s
     ev.preventDefault();
     const a=parseFloat($("amt").value),p=$("pp").value;if(!(a>0)||!p){$("amt").focus();return;}
     const was=!!editing,e={id:editing?editing.id:"e"+Date.now()+Math.floor(Math.random()*1000),p,a,n:$("note").value.trim(),d:(dirty&&$("dt").value)?$("dt").value:iso(new Date())};
-    put("ent",e);endEdit();const k=e.d.slice(0,7);if(k<=CUR)VM=k;
+    put("ent",e);endEdit();const k=e.d.slice(0,7);if(k<=CUR)VM=k;dayOpen[e.d.slice(0,10)]=true;
     $("amt").value="";$("note").value="";render();$("amt").focus();
     toast(was?"تم حفظ التعديل.":"تم تسجيل "+fmt(a)+" "+S.cur+".");
   });
@@ -316,15 +322,19 @@ details{margin-top:14px}summary{cursor:pointer;font-weight:500;padding:8px 2px}s
     else if(!Lm.length)days.appendChild(el("li","empty","مفيش مشتريات مسجلة في الشهر ده."));
     const by={};Lm.forEach(e=>{const k=e.d.slice(0,10);(by[k]=by[k]||[]).push(e);});
     Object.keys(by).sort().reverse().forEach(k=>{
-      const arr=by[k],hd=el("li","dayhd");hd.append(el("span",0,pd(k)),el("span","dt",fmt(sum(arr))+" "+cur));days.appendChild(hd);
+      const arr=by[k],hd=el("li","dayhd"),isOpen=k in dayOpen?dayOpen[k]:k===ymd(now),kids=[];
+      const bt=el("button","dbtn");bt.type="button";bt.setAttribute("aria-expanded",isOpen?"true":"false");
+      bt.append(el("span","ar","▾"),el("span","dl",pd(k)+" ("+arr.length+")"),el("span","dt",fmt(sum(arr))+" "+cur));
+      hd.appendChild(bt);days.appendChild(hd);
+      bt.onclick=()=>{const o=bt.getAttribute("aria-expanded")!=="true";dayOpen[k]=o;bt.setAttribute("aria-expanded",o?"true":"false");kids.forEach(x=>{x.hidden=!o;});};
       const parts=[];P.forEach(p=>{const s=sum(arr.filter(e=>e.p===p.id));if(s)parts.push(p.n+": "+fmt(s));});
-      days.appendChild(el("li","dsub",parts.join(" • ")));
+      const sb=el("li","dsub",parts.join(" • "));sb.hidden=!isOpen;kids.push(sb);days.appendChild(sb);
       arr.sort((a,b)=>b.d.localeCompare(a.d)||(b.id>a.id?1:-1)).forEach(e=>{
         const li=el("li","row"),dot=el("span","dot"),m=el("div","m");dot.style.background=COL[(idx[e.p]||0)%COL.length];
         m.append(el("div","n",e.n||"مشتريات"),el("div","c",(nm[e.p]||"—")+(e.d.length>=16?" • "+tm(e.d):"")));
         const ed=el("button","ed","✎");ed.type="button";ed.setAttribute("aria-label","عدّل");ed.onclick=()=>startEdit(e);
         const d=el("button","del","×");d.type="button";d.setAttribute("aria-label","احذف");arm(d,()=>trashEntry(e));
-        li.append(dot,m,el("span","v",fmt(e.a)+" "+cur),ed,d);days.appendChild(li);
+        li.append(dot,m,el("span","v",fmt(e.a)+" "+cur),ed,d);li.hidden=!isOpen;kids.push(li);days.appendChild(li);
       });
     });
 
