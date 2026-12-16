@@ -144,7 +144,7 @@ details{margin-top:14px}summary{cursor:pointer;font-weight:500;padding:8px 2px}s
   <div class="win" id="dwin"></div>
   <ul class="list" id="dlist"></ul>
   <form id="df" class="dform">
-    <input type="text" id="dtxt" maxlength="40" placeholder="اقترح أكلة للعشاء (مثال: بروستد)" aria-label="اقتراح العشاء" required>
+    <input type="text" id="dtxt" maxlength="40" placeholder="اقترح أكلة للعشاء" aria-label="اقتراح العشاء" required>
     <button class="add" type="submit" style="margin:0;min-height:46px">اقترح</button>
   </form>
   <p class="note">كل واحد يصوّت لاقتراح واحد بس في اليوم وتقدر تغيّر صوتك. الاقتراح اللي معاه أكتر أصوات هو عشاء النهارده. بيبدأ من جديد كل يوم.</p>
@@ -176,18 +176,18 @@ details{margin-top:14px}summary{cursor:pointer;font-weight:500;padding:8px 2px}s
 
 <details class="card" id="logd">
   <summary>سجل النشاط</summary>
-  <p class="note">آخر 50 حاجة اتعملت في التطبيق: مين أضاف أو عدّل أو حذف وإمتى.</p>
+  <p class="note">آخر 100 حاجة اتعملت في التطبيق: مين سجّل أو عدّل أو حذف أو اقترح أو صوّت وإمتى.</p>
   <ul class="list" id="loglist"></ul>
 </details>
 
-<section class="card">
-  <h2>الأشخاص</h2>
+<details class="card" id="peopled">
+  <summary>الأشخاص <span id="pcnt"></span></summary>
   <ul class="list" id="plist"></ul>
   <form id="pf" class="g2" style="margin-top:10px">
     <input type="text" id="pn" maxlength="30" placeholder="اسم الشخص" aria-label="اسم الشخص" required>
     <button class="add" type="submit" style="margin:0;min-height:46px">أضف شخص</button>
   </form>
-</section>
+</details>
 
 <details class="card" id="invd">
   <summary>دعوة الأصدقاء والإعدادات</summary>
@@ -201,9 +201,11 @@ details{margin-top:14px}summary{cursor:pointer;font-weight:500;padding:8px 2px}s
   <div class="qr" id="qrbox" hidden></div>
   <p class="note">كود المجموعة (لو فتحت التطبيق المثبّت على آيفون هتحتاجه مرة واحدة):</p>
   <input class="code" id="codeShow" readonly aria-label="كود المجموعة">
-  <label class="f" style="margin-top:12px">أنا مين على الجهاز ده؟ (اسمك بيتسجل لما تحذف أي حاجة)
-    <select id="who"></select></label>
-  <p class="note" id="whoNote"></p>
+  <div id="whoBox">
+    <label class="f" style="margin-top:12px">أنا مين على الجهاز ده؟ (اسمك بيتسجل لما تحذف أي حاجة)
+      <select id="who"></select></label>
+    <p class="note" id="whoNote"></p>
+  </div>
   <label class="f" style="margin-top:12px">العملة
     <select id="cur"><option>ج.م</option><option>ر.س</option><option>د.إ</option><option>د.ك</option><option>$</option></select></label>
   <button class="add" id="inst" type="button" hidden>ثبّت التطبيق على الموبايل</button>
@@ -278,14 +280,14 @@ details{margin-top:14px}summary{cursor:pointer;font-weight:500;padding:8px 2px}s
   const S={cur:"ج.م",people:[],ent:[],trash:[],trashErr:false,din:[],dv:[],dinErr:false,log:[],logErr:false};
   let me="";try{me=localStorage.getItem(ME)||"";}catch(e){}
   const dayOpen={};
-  let entUnsub=null,entMonth="",dinDay="",dinU1=null,dinU2=null;
+  let entUnsub=null,entMonth="",dinDay="",dinU1=null,dinU2=null,autoP=false;
   let now=new Date(),CUR=mk(now),VM=CUR,editing=null,dirty=false,lastKey="",tt,loaded=false,pending=false;
   show("app");
   const link=location.origin+location.pathname+"?g="+code;
   $("link").value=link;$("codeShow").value=code;
   if(navigator.share)$("shareBtn").hidden=false;
-  $("shareBtn").onclick=()=>navigator.share({title:"جمعية السكن",text:"انضم لمجموعة جمعية السكن",url:link}).catch(()=>{});
-  $("copyBtn").onclick=()=>{(navigator.clipboard?navigator.clipboard.writeText(link):Promise.reject()).then(()=>toast("تم نسخ الرابط.")).catch(()=>{$("link").select();toast("انسخ الرابط من الخانة يدويا.");});};
+  $("shareBtn").onclick=()=>navigator.share({title:"جمعية السكن",text:"انضم لمجموعة جمعية السكن",url:link}).then(()=>logAct("شارك رابط الدعوة")).catch(()=>{});
+  $("copyBtn").onclick=()=>{(navigator.clipboard?navigator.clipboard.writeText(link):Promise.reject()).then(()=>{toast("تم نسخ الرابط.");logAct("نسخ رابط الدعوة");}).catch(()=>{$("link").select();toast("انسخ الرابط من الخانة يدويا.");});};
   const lv=$("leave");lv.onclick=()=>{if(lv.dataset.a){try{localStorage.removeItem(KEY);}catch(e){}location.href=location.pathname;}else{lv.dataset.a="1";lv.textContent="تأكيد الخروج؟ (البيانات تفضل محفوظة للمجموعة)";setTimeout(()=>{lv.dataset.a="";lv.textContent="الخروج من المجموعة";},4000);}};
 
   function toast(m,c){const t=$("toast");t.textContent="";t.appendChild(el("div","toast"+(c?" "+c:""),m));clearTimeout(tt);tt=setTimeout(()=>{t.textContent="";},5000);}
@@ -296,11 +298,11 @@ details{margin-top:14px}summary{cursor:pointer;font-weight:500;padding:8px 2px}s
   function net(){const n=$("net");if(!navigator.onLine){n.hidden=false;n.className="net";n.textContent="غير متصل: تعديلاتك هتتزامن لما الإنترنت يرجع.";}else if(pending){n.hidden=false;n.className="net ok";n.textContent="جاري المزامنة...";}else n.hidden=true;}
   addEventListener("online",net);addEventListener("offline",net);
 
-  F.onSnapshot(colr("people"),s=>{S.people=s.docs.map(d=>({...d.data(),id:d.id})).filter(x=>x.n);pending=s.metadata.hasPendingWrites;net();render();});
+  F.onSnapshot(colr("people"),s=>{S.people=s.docs.map(d=>({...d.data(),id:d.id})).filter(x=>x.n);S.pl=true;pending=s.metadata.hasPendingWrites;net();render();});
   F.onSnapshot(ref("cfg","main"),s=>{if(s.exists()&&s.data().cur){S.cur=s.data().cur;render();}});
   F.onSnapshot(colr("trash"),s=>{S.trash=s.docs.map(d=>({...d.data(),id:d.id})).filter(x=>x.a>0&&x.at&&x.p);S.trashErr=false;purge();render();},()=>{S.trashErr=true;render();});
 
-  $("cur").onchange=()=>{S.cur=$("cur").value;F.setDoc(ref("cfg","main"),{cur:S.cur}).catch(fail);render();};
+  $("cur").onchange=()=>{if(!gate()){render();return;}S.cur=$("cur").value;F.setDoc(ref("cfg","main"),{cur:S.cur}).then(()=>logAct("غيّر العملة إلى "+S.cur)).catch(fail);render();};
   $("prev").onclick=()=>{VM=shift(VM,-1);render();};
   $("next").onclick=()=>{if(VM<CUR){VM=shift(VM,1);render();}};
   $("dt").value=iso(now);
@@ -313,13 +315,14 @@ details{margin-top:14px}summary{cursor:pointer;font-weight:500;padding:8px 2px}s
   $("f").addEventListener("submit",ev=>{
     ev.preventDefault();
     const a=parseFloat($("amt").value),p=$("pp").value;if(!(a>0)||!p){$("amt").focus();return;}
+    if(!gate())return;
     const was=!!editing,e={id:editing?editing.id:"e"+Date.now()+Math.floor(Math.random()*1000),p,a,n:$("note").value.trim(),d:(dirty&&$("dt").value)?$("dt").value:iso(new Date())};
     put("ent",e);logAct(was?"عدّل مشتريات "+nmOf(e.p)+": "+fmt(editing.a)+" ← "+fmt(a)+" "+S.cur:"أضاف مشتريات "+fmt(a)+" "+S.cur+" — اشتراها "+nmOf(e.p)+(e.n?" ("+e.n+")":""));endEdit();const k=e.d.slice(0,7);if(k<=CUR)VM=k;dayOpen[e.d.slice(0,10)]=true;
     $("amt").value="";$("note").value="";render();$("amt").focus();
     toast(was?"تم حفظ التعديل.":"تم تسجيل "+fmt(a)+" "+S.cur+".");
   });
   $("pf").addEventListener("submit",ev=>{
-    ev.preventDefault();const n=$("pn").value.trim();if(!n)return;
+    ev.preventDefault();const n=$("pn").value.trim();if(!n)return;if(!gate())return;
     const mx=S.people.reduce((m,p)=>Math.max(m,p.o||0),0);
     put("people",{id:"p"+Date.now()+Math.floor(Math.random()*1000),n,o:mx+1});logAct("أضاف شخص: "+n);$("pn").value="";$("pn").focus();
   });
@@ -337,6 +340,7 @@ details{margin-top:14px}summary{cursor:pointer;font-weight:500;padding:8px 2px}s
   async function delPerson(p){const w=needWho();if(!w)return;try{const snap=await F.getDocs(F.query(colr("ent"),F.where("p","==",p.id)));const ops=[];let c=0;snap.docs.forEach(d=>{const e={...d.data(),id:d.id};if(e.a>0&&e.d){ops.push({r:ref("trash",e.id),d:tdoc(e,w)},{r:ref("ent",e.id)});c++;}else ops.push({r:ref("ent",e.id)});});ops.push({r:ref("people",p.id)});await commitOps(ops);logAct("حذف الشخص "+p.n+(c?" (ومشترياته راحت للسلة)":""));}catch(err){fail();}}
   $("who").onchange=()=>{me=$("who").value;try{localStorage.setItem(ME,me);}catch(e){}$("whoNote").textContent=me?"تمام، اسمك اتسجل على الجهاز ده.":"";render();};
   /* ---- helpers ---- */
+  const gate=()=>!S.people.length||!!needWho();
   const nmOf=id=>{const p=S.people.find(x=>x.id===id);return p?p.n:"—";};
   const repMsg=t=>{$("repMsg").textContent=t;};
 
@@ -351,7 +355,7 @@ details{margin-top:14px}summary{cursor:pointer;font-weight:500;padding:8px 2px}s
 
   /* ---- activity log ---- */
   function logAct(txt){const w=S.people.find(p=>p.id===me),id="l"+Date.now()+Math.floor(Math.random()*1000);F.setDoc(ref("log",id),{id,at:Date.now(),by:w?w.id:"",bn:w?w.n:"غير محدد",txt}).catch(()=>{});}
-  F.onSnapshot(F.query(colr("log"),F.orderBy("at","desc"),F.limit(50)),s=>{S.log=s.docs.map(d=>({...d.data(),id:d.id})).filter(x=>x.txt&&x.at);S.logErr=false;render();},()=>{S.logErr=true;render();});
+  F.onSnapshot(F.query(colr("log"),F.orderBy("at","desc"),F.limit(100)),s=>{S.log=s.docs.map(d=>({...d.data(),id:d.id})).filter(x=>x.txt&&x.at);S.logErr=false;render();},()=>{S.logErr=true;render();});
 
   /* ---- dinner suggestions ---- */
   function subDin(){
@@ -360,8 +364,8 @@ details{margin-top:14px}summary{cursor:pointer;font-weight:500;padding:8px 2px}s
     dinU1=F.onSnapshot(F.query(colr("dinner"),F.where("day","==",d)),s=>{S.din=s.docs.map(x=>({...x.data(),id:x.id}));S.dinErr=false;render();},()=>{S.dinErr=true;render();});
     dinU2=F.onSnapshot(F.query(colr("dvotes"),F.where("day","==",d)),s=>{S.dv=s.docs.map(x=>({...x.data(),id:x.id}));render();},()=>{S.dinErr=true;render();});
   }
-  function vote(x){const w=needWho();if(!w)return;const day=ymd(now),id=day+"_"+w.id,mine=S.dv.find(v=>v.p===w.id);if(mine&&mine.s===x.id)rm("dvotes",{id});else put("dvotes",{id,day,p:w.id,s:x.id});}
-  $("df").addEventListener("submit",ev=>{ev.preventDefault();const t=$("dtxt").value.trim();if(!t)return;const w=needWho();if(!w)return;put("dinner",{id:"d"+Date.now()+Math.floor(Math.random()*1000),day:ymd(now),t,by:w.id,bn:w.n});$("dtxt").value="";});
+  function vote(x){const w=needWho();if(!w)return;const day=ymd(now),id=day+"_"+w.id,mine=S.dv.find(v=>v.p===w.id);if(mine&&mine.s===x.id){rm("dvotes",{id});logAct("شال صوته من اقتراح العشاء: "+x.t);}else{put("dvotes",{id,day,p:w.id,s:x.id});const old=mine?S.din.find(d=>d.id===mine.s):null;logAct(old?"غيّر صوته للعشاء من "+old.t+" إلى "+x.t:"صوّت للعشاء: "+x.t);}}
+  $("df").addEventListener("submit",ev=>{ev.preventDefault();const t=$("dtxt").value.trim();if(!t)return;const w=needWho();if(!w)return;put("dinner",{id:"d"+Date.now()+Math.floor(Math.random()*1000),day:ymd(now),t,by:w.id,bn:w.n});logAct("اقترح للعشاء: "+t);$("dtxt").value="";});
 
   /* ---- monthly report ---- */
   function monthStats(){
@@ -423,13 +427,13 @@ details{margin-top:14px}summary{cursor:pointer;font-weight:500;padding:8px 2px}s
     const blob=await reportImage();if(!blob){repMsg("تعذر عمل الصورة.");return;}
     const file=new File([blob],"jameiya-"+VM+".png",{type:"image/png"});
     if(navigator.canShare&&navigator.canShare({files:[file]})){
-      try{await navigator.share({files:[file],title:"تقرير جمعية السكن "+VM});repMsg("");return;}catch(e){if(e&&e.name==="AbortError"){repMsg("");return;}}
+      try{await navigator.share({files:[file],title:"تقرير جمعية السكن "+VM});logAct("شارك تقرير شهر "+mname(VM));repMsg("");return;}catch(e){if(e&&e.name==="AbortError"){repMsg("");return;}}
     }
     const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=file.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
-    repMsg("الصورة اتحمّلت على جهازك. ابعتها من واتساب.");
+    logAct("حمّل تقرير شهر "+mname(VM));repMsg("الصورة اتحمّلت على جهازك. ابعتها من واتساب.");
   }
   $("repImg").onclick=()=>{shareReport().catch(()=>repMsg("تعذر عمل التقرير."));};
-  $("repTxt").onclick=()=>{if(!loaded){repMsg("استنى لحد ما البيانات تتحمل وجرّب تاني.");return;}window.open("https://wa.me/?text="+encodeURIComponent(reportText()),"_blank");};
+  $("repTxt").onclick=()=>{if(!loaded){repMsg("استنى لحد ما البيانات تتحمل وجرّب تاني.");return;}window.open("https://wa.me/?text="+encodeURIComponent(reportText()),"_blank");logAct("أرسل تقرير شهر "+mname(VM)+" على واتساب");};
 
   /* ---- QR invite ---- */
   function loadQR(){
@@ -508,9 +512,11 @@ details{margin-top:14px}summary{cursor:pointer;font-weight:500;padding:8px 2px}s
       const d=el("button","del","×");d.type="button";d.setAttribute("aria-label","احذف الشخص");arm(d,()=>delPerson(p));
       li.append(dot,m,d);pl.appendChild(li);
     });
+    $("pcnt").textContent=n?"("+n+")":"";if(S.pl&&!n&&!autoP){autoP=true;$("peopled").open=true;}
     const w=$("who");
     if(w.dataset.k!==key){w.dataset.k=key;w.textContent="";const o0=el("option",0,"— اختار اسمك —");o0.value="";w.appendChild(o0);P.forEach(p=>{const o=el("option",0,p.n);o.value=p.id;w.appendChild(o);});}
     w.value=P.some(p=>p.id===me)?me:"";
+    $("whoBox").hidden=!!P.find(p=>p.id===me);
 
     const lim=cutoff(),T=S.trash.filter(x=>x.at>=lim).sort((a,b)=>b.at-a.at),tl=$("tlist");tl.textContent="";$("tcnt").textContent=T.length?"("+T.length+")":"";
     if(S.trashErr)tl.appendChild(el("li","empty","تعذر تحميل السلة. اتأكد إن قواعد Firestore بتسمح بالمجموعة trash."));
@@ -533,7 +539,7 @@ details{margin-top:14px}summary{cursor:pointer;font-weight:500;padding:8px 2px}s
       m.append(el("div","n",(top>0&&lead.includes(x)?"🏆 ":"")+x.t),el("div","c","اقترحه: "+(x.bn||"—")+(vt[x.id]?" • صوّت: "+vt[x.id].join("، "):"")));
       const bar=el("div","bar"),fi=el("i");fi.style.width=(top?Math.round(x.c/top*100):0)+"%";bar.appendChild(fi);m.appendChild(bar);
       li.append(m,el("span","cnt",String(x.c)),vb);
-      if(me&&x.by===me){const d=el("button","del","×");d.type="button";d.setAttribute("aria-label","احذف اقتراحك");arm(d,()=>rm("dinner",x));li.appendChild(d);}
+      if(me&&x.by===me){const d=el("button","del","×");d.type="button";d.setAttribute("aria-label","احذف اقتراحك");arm(d,()=>{rm("dinner",x);logAct("حذف اقتراح العشاء: "+x.t);});li.appendChild(d);}
       dl.appendChild(li);
     });
 
